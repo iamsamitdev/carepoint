@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarePoint Service Platform</title>
+  </head>
+  <body>
+    <header>
+      <h1>CarePoint</h1>
+      <p>ระบบติดตามงานซ่อม (ข้อมูลจำลองสำหรับการอบรม)</p>
+      <span id="version" class="badge">API: -</span>
+    </header>
+    <main>
+      <section>
+        <h2>งานซ่อมทั้งหมด <span id="count"></span></h2>
+        <p id="error" class="error" hidden></p>
+        <table>
+          <thead>
+            <tr><th>#</th><th>ลูกค้า</th><th>อุปกรณ์</th><th>อาการ</th><th>สถานะ</th></tr>
+          </thead>
+          <tbody id="tickets"></tbody>
+        </table>
+      </section>
+      <section>
+        <h2>รับงานซ่อมใหม่</h2>
+        <form id="new-ticket">
+          <input name="customer" placeholder="ชื่อลูกค้า" required />
+          <input name="device" placeholder="อุปกรณ์" required />
+          <input name="issue" placeholder="อาการ" required />
+          <button type="submit">บันทึก</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
