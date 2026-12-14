@@ -18,6 +18,13 @@ function readPassword() {
 
 const password = readPassword()
 
+// 1.1.0: REDIS_URL was renamed to CACHE_URL and is now required
+const cacheUrl = process.env.CACHE_URL
+if (!cacheUrl) {
+  console.error('FATAL: CACHE_URL is required (REDIS_URL was renamed in 1.1.0)')
+  process.exit(1)
+}
+
 export const config = {
   env: process.env.APP_ENV ?? 'development',
   version: process.env.APP_VERSION ?? process.env.npm_package_version ?? '1.0.0',
@@ -31,5 +38,5 @@ export const config = {
     password: password.value
   },
   passwordSource: password.source,
-  cacheUrl: process.env.REDIS_URL
+  cacheUrl
 }

@@ -1,6 +1,6 @@
 {
   "name": "carepoint-api",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "CarePoint Service Platform - REST API (training project, fictional data)",
