@@ -1,0 +1,16 @@
+services:
+  api:
+    build:
+      target: dev
+    env_file: ./config/dev.env
+    environment:
+      APP_VERSION: dev
+    ports:
+      - "3000:3000"
+    develop:
+      watch:
+        - action: sync
+          path: ./api/src
+          target: /app/src
+        - action: rebuild
+          path: ./api/package.json
